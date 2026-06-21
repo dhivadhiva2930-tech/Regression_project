@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Car Current Price Prediction</h1>
+        <p>Enter vehicle details and click Predict</p>
+
+        <form action="/predict" method="POST">
+
+            <label>On Road Old Price</label>
+            <input type="number" step="any" name="on_road_old" required>
+
+            <label>On Road Now Price</label>
+            <input type="number" step="any" name="on_road_now" required>
+
+            <label>Years</label>
+            <input type="number" step="any" name="years" required>
+
+            <label>Kilometers Driven</label>
+            <input type="number" step="any" name="km" required>
+
+            <label>Rating</label>
+            <input type="number" step="any" name="rating" required>
+
+            <label>Condition</label>
+            <input type="number" step="any" name="condition" required>
+
+            <label>Economy</label>
+            <input type="number" step="any" name="economy" required>
+
+            <label>Top Speed</label>
+            <input type="number" step="any" name="top_speed" required>
+
+            <label>HP</label>
+            <input type="number" step="any" name="hp" required>
+
+            <label>Torque</label>
+            <input type="number" step="any" name="torque" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
